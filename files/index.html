@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Animated Portfolio — Vijeth Kalavarkar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; /* deep navy */
+      --accent1:#7c3aed; /* violet */
+      --accent2:#06b6d4; /* teal */
+      --muted:rgba(255,255,255,0.08);
+      --glass: rgba(255,255,255,0.06);
+      --card-radius:16px;
+      --max-width:1100px;
+      color-scheme: dark;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100vh;
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(124,58,237,0.15), transparent 10%),
+                  radial-gradient(900px 450px at 90% 80%, rgba(6,182,212,0.08), transparent 10%),
+                  linear-gradient(180deg,var(--bg1), #041025 120%);
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* animated gradient band */
+    .gradient-band{
+      position:fixed;inset:0;pointer-events:none;z-index:0;mix-blend-mode:screen;opacity:0.12;
+      background: conic-gradient(from 180deg at 50% 50%, #7c3aed, #06b6d4, #7c3aed);
+      animation: spin 16s linear infinite;
+      filter: blur(60px);
+      transform: scale(1.2);
+    }
+    @keyframes spin{to{transform: rotate(360deg) scale(1.2)}}
+
+    .container{
+      max-width:var(--max-width);
+      margin:40px auto;
+      padding:32px;
+      position:relative;
+      z-index:2;
+    }
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:20px;color:#e6eef8;margin-bottom:28px;
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{
+      width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:grid;place-items:center;font-weight:800;color:white;box-shadow:0 6px 20px rgba(12,18,32,0.6);
+    }
+    .brand h1{margin:0;font-size:1.05rem;letter-spacing:-0.5px}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:rgba(230,238,248,0.85);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a:hover{background:var(--muted);transform:translateY(-3px)}
+
+    /* hero */
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:36px;
+    }
+    .intro{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--card-radius);padding:28px;backdrop-filter: blur(6px);box-shadow:0 10px 30px rgba(2,6,23,0.6);
+    }
+    .intro h2{margin:0 0 8px 0;font-size:2rem;color:#fff}
+    .intro p{margin:0 0 18px 0;color:rgba(230,238,248,0.8);line-height:1.5}
+    .cta-row{display:flex;gap:12px}
+    .btn{
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:white;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:700;display:inline-block;box-shadow:0 8px 24px rgba(6,11,28,0.6);
+      transition:transform .22s ease, box-shadow .22s ease;cursor:pointer
+    }
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#dbeafe}
+    .btn:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(6,11,28,0.6)}
+
+    /* profile card */
+    .profile{
+      position:relative;padding:22px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      overflow:hidden;backdrop-filter: blur(6px);box-shadow:0 10px 30px rgba(2,6,23,0.55);
+    }
+    .avatar{
+      width:110px;height:110px;border-radius:18px;background:linear-gradient(180deg,#fff0,#fff6);display:inline-grid;place-items:center;font-size:28px;font-weight:800;color:#041025;box-shadow:0 8px 20px rgba(2,6,23,0.4)
+    }
+    .meta{margin-left:14px}
+    .profile-flex{display:flex;align-items:center}
+    .role{color:rgba(230,238,248,0.8);font-weight:600}
+    .skills{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:999px;background:var(--muted);font-weight:600;font-size:.85rem}
+
+    /* projects */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+    .card{border-radius:14px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.5);transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s}
+    .card:hover{transform:translateY(-12px) scale(1.01);box-shadow:0 28px 70px rgba(2,6,23,0.6)}
+    .card h3{margin:0 0 8px 0;color:#fff}
+    .card p{margin:0;color:rgba(230,238,248,0.8);font-size:.95rem}
+
+    /* animated floating shapes */
+    .float-shape{
+      position:absolute;z-index:0;filter:blur(10px);opacity:0.9;mix-blend-mode:screen
+    }
+    .shape-1{width:220px;height:220px;border-radius:40% 60% 50% 50%;background:linear-gradient(135deg,var(--accent1),#5eead4);left:-40px;top:-80px;animation:float1 8s ease-in-out infinite}
+    .shape-2{width:160px;height:160px;border-radius:40% 60% 50% 50%;background:linear-gradient(135deg,var(--accent2),#60a5fa);right:-40px;bottom:-50px;animation:float2 10s ease-in-out infinite}
+    @keyframes float1{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(18px) rotate(6deg)}100%{transform:translateY(0) rotate(0)}}
+    @keyframes float2{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(-6deg)}100%{transform:translateY(0) rotate(0)}}
+
+    /* footer */
+    footer{margin-top:36px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));text-align:center;color:rgba(230,238,248,0.8)}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr 360px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:720px){
+      .container{padding:20px;margin:18px auto}
+      header{flex-direction:column;align-items:flex-start;gap:14px}
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr}
+      nav{width:100%;display:flex;overflow:auto}
+    }
+
+    /* small interactive detail: tilt on mousemove */
+    .card[data-tilt]{transform-style:preserve-3d}
+  </style>
+</head>
+<body>
+  <div class="gradient-band" aria-hidden="true"></div>
+  <div class="float-shape shape-1" aria-hidden="true"></div>
+  <div class="float-shape shape-2" aria-hidden="true"></div>
+
+  <main class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">YK</div>
+        <div>
+          <h1>Vijeth Kalavarkar</h1>
+          <div style="font-size:.86rem;color:rgba(230,238,248,0.65);margin-top:4px">Front-end Developer • UI Enthusiast</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn secondary">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="intro">
+        <h2>Hello — I'm Vijeth Kalavarkar</h2>
+        <p>I design and build beautiful, accessible web experiences with a focus on animation and performance. I like to blend clean code with playful motion.</p>
+        <div class="cta-row">
+          <a href="#projects" class="btn">See projects</a>
+          <a href="#contact" class="btn secondary">Hire me</a>
+        </div>
+
+        <div style="margin-top:22px">
+          <h4 style="color:rgba(230,238,248,0.8);margin:0 0 8px 0">Selected works</h4>
+          <div class="grid" id="projects">
+            <article class="card" data-tilt>
+              <h3>Interactive Dashboard</h3>
+              <p>A real-time analytics dashboard with smooth micro-interactions and keyboard shortcuts.</p>
+            </article>
+            <article class="card" data-tilt>
+              <h3>Animated Landing</h3>
+              <p>Marketing page with CSS-driven hero animations and SVG masks for playful layouts.</p>
+            </article>
+            <article class="card" data-tilt>
+              <h3>Design System</h3>
+              <p>Reusable component library with accessibility-first tokens and theming.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <aside class="profile">
+        <div class="profile-flex">
+          <div class="avatar">YK</div>
+          <div class="meta">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="font-weight:800;color:#fff">Vijeth Kalavarkar</div>
+              <div class="role">• Front-end</div>
+            </div>
+            <div style="margin-top:6px;color:rgba(230,238,248,0.7)">Based in Amsterdam — available for remote work</div>
+            <div class="skills">
+              <div class="chip">HTML</div>
+              <div class="chip">CSS</div>
+              <div class="chip">JavaScript</div>
+              <div class="chip">React</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <h4 style="color:rgba(230,238,248,0.8);margin:0 0 8px 0">Contact</h4>
+          <p style="margin:0 0 12px 0;color:rgba(230,238,248,0.75)">Email me at <strong>you@example.com</strong> or connect on <a href="#" style="color:var(--accent2)">LinkedIn</a>.</p>
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <a class="btn" href="#contact">Message</a>
+            <a class="btn secondary" href="#">Resume</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section style="margin-top:10px">
+      <h3 style="color:rgba(230,238,248,0.9)">More Projects</h3>
+      <div class="grid" style="margin-top:12px">
+        <article class="card" data-tilt>
+          <h3>Portfolio CMS</h3>
+          <p>Headless content system to update case studies quickly.</p>
+        </article>
+        <article class="card" data-tilt>
+          <h3>Micro-interactions Pack</h3>
+          <p>Small, reusable animation utilities for buttons and inputs.</p>
+        </article>
+        <article class="card" data-tilt>
+          <h3>Performance Rework</h3>
+          <p>Audit and optimization for a large single-page app.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Vijeth Kalavarkar — crafted with ❤️ and CSS animations</div>
+    </footer>
+  </main>
+
+  <script>
+    // small enhancements: current year + subtle tilt effect
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mousemove tilt (lightweight, CSS-only fallback)
+    const cards = document.querySelectorAll('[data-tilt]');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left; // x position within the element.
+        const y = e.clientY - rect.top;
+        const cx = rect.width/2;
+        const cy = rect.height/2;
+        const dx = (x - cx) / cx; // -1 to 1
+        const dy = (y - cy) / cy;
+        const rx = dy * 6; // tilt amount
+        const ry = dx * -6;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  </script>
+</body>
+</html>
+
